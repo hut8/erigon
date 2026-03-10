@@ -4417,7 +4417,7 @@
         {
           "disableTextWrap": false,
           "editorMode": "builder",
-          "expr": "update_fork_choice{type=\"fork_depth\", instance=\"$instance\", quantile=\"$quantile\"}",
+          "expr": "update_fork_choice{type=\"fork_depth\", instance=~\"$instance\", quantile=\"$quantile\"}",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
           "legendFormat": "fork_depth $instance",
@@ -4514,7 +4514,7 @@
         {
           "disableTextWrap": false,
           "editorMode": "builder",
-          "expr": "update_fork_choice{type=\"arrival_delay\", instance=\"$instance\", quantile=\"$quantile\"}",
+          "expr": "update_fork_choice{type=\"arrival_delay\", instance=~\"$instance\", quantile=\"$quantile\"}",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
           "legendFormat": "arrival_delay $instance",
@@ -4529,7 +4529,7 @@
           },
           "disableTextWrap": false,
           "editorMode": "builder",
-          "expr": "update_fork_choice{instance=\"$instance\", quantile=\"$quantile\", type=\"execution_duration\"}",
+          "expr": "update_fork_choice{instance=~\"$instance\", quantile=\"$quantile\", type=\"execution_duration\"}",
           "fullMetaSearch": false,
           "hide": false,
           "includeNullMetadata": true,
@@ -4604,11 +4604,11 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "exec_mgas{instance=~\"$instance\"} < 5000",
+          "expr": "exec_mgas_sec{instance=~\"$instance\"}",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "mgas:  {{instance}}",
+          "legendFormat": "mgas/s: {{instance}}",
           "range": true,
           "refId": "A"
         }
