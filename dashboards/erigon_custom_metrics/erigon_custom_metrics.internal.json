@@ -3518,11 +3518,11 @@
               },
               {
                 "color": "red",
-                "value": 80
+                "value": 500
               }
             ]
           },
-          "unit": "s"
+          "unit": "ms"
         },
         "overrides": []
       },
@@ -3556,15 +3556,15 @@
             "uid": "prometheus"
           },
           "exemplar": true,
-          "expr": "chain_execution_seconds{quantile=\"$quantile\",instance=~\"$instance\"}",
+          "expr": "exec_block_dur{instance=~\"$instance\"} / 1e6",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "execution: {{instance}}",
+          "legendFormat": "block duration: {{instance}}",
           "refId": "A"
         }
       ],
-      "title": "Block Execution speed ",
+      "title": "Block Execution Speed (ms/block)",
       "type": "timeseries"
     },
     {
