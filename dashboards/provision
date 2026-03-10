@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+#
+# Provisions Erigon Grafana dashboards and Prometheus datasource.
+#
+# Usage: ./dashboards/provision
+#
+# What it does:
+#   1. Copies dashboard JSONs to /var/lib/grafana/dashboards/erigon/
+#   2. Creates a provisioning config at /etc/grafana/provisioning/dashboards/erigon.yaml
+#   3. Ensures a Prometheus datasource is provisioned (if not already configured)
+#   4. Restarts Grafana to pick up changes
+#
+# Environment variables:
+#   PROMETHEUS_URL  - Prometheus URL (default: http://localhost:9090)
+#
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+GRAFANA_DASHBOARD_DIR="/var/lib/grafana/dashboards/erigon"
+GRAFANA_PROVISIONING_DIR="/etc/grafana/provisioning"
+DASHBOARD_PROVISIONING="$GRAFANA_PROVISIONING_DIR/dashboards/erigon.yaml"
+DATASOURCE_PROVISIONING="$GRAFANA_PROVISIONING_DIR/datasources/prometheus.yaml"
+
+PROMETHEUS_URL="${PROMETHEUS_URL:-http://localhost:9090}"
+
+# 1. Copy dashboard JSONs
+echo "Creating dashboard directory: $GRAFANA_DASHBOARD_DIR"
+sudo mkdir -p "$GRAFANA_DASHBOARD_DIR"
+
+count=0
+while IFS= read -r -d '' json_file; do
+    sudo cp "$json_file" "$GRAFANA_DASHBOARD_DIR/"
+    echo "  Copied $(basename "$json_file")"
+    count=$((count + 1))
+done < <(find "$SCRIPT_DIR" -name '*.json' -print0)
+
+if [[ $count -eq 0 ]]; then
+    echo "No dashboard JSON files found in $SCRIPT_DIR" >&2
+    exit 1
+fi
+
+sudo chown -R grafana:grafana "$GRAFANA_DASHBOARD_DIR"
+echo "  Installed $count dashboard(s)"
+
+# 2. Create dashboard provisioning config
+if [[ ! -f "$DASHBOARD_PROVISIONING" ]]; then
+    echo "Creating dashboard provisioning config: $DASHBOARD_PROVISIONING"
+    sudo tee "$DASHBOARD_PROVISIONING" > /dev/null <<'EOF'
+apiVersion: 1
+
+providers:
+  - name: 'erigon'
+    orgId: 1
+    folder: 'Erigon'
+    folderUid: 'erigon'
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards/erigon
+      foldersFromFilesStructure: false
+EOF
+else
+    echo "  Dashboard provisioning already exists at $DASHBOARD_PROVISIONING"
+    if ! grep -q "/var/lib/grafana/dashboards/erigon" "$DASHBOARD_PROVISIONING"; then
+        echo "  WARNING: Existing config may not reference $GRAFANA_DASHBOARD_DIR"
+    fi
+fi
+
+# 3. Ensure Prometheus datasource is provisioned
+if [[ ! -f "$DATASOURCE_PROVISIONING" ]]; then
+    echo "Creating Prometheus datasource provisioning: $DATASOURCE_PROVISIONING"
+    sudo tee "$DATASOURCE_PROVISIONING" > /dev/null <<EOF
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    uid: prometheus
+    access: proxy
+    url: $PROMETHEUS_URL
+    isDefault: true
+    editable: true
+EOF
+else
+    echo "  Datasource provisioning already exists at $DATASOURCE_PROVISIONING, skipping"
+fi
+
+# 4. Restart Grafana
+echo "Restarting Grafana..."
+if systemctl is-active --quiet grafana-server 2>/dev/null; then
+    sudo systemctl restart grafana-server
+    echo "  Grafana restarted"
+elif command -v service &>/dev/null; then
+    sudo service grafana-server restart
+    echo "  Grafana restarted"
+else
+    echo "  WARNING: Could not restart Grafana automatically. Please restart manually."
+fi
+
+echo ""
+echo "Done! Dashboards are in the 'Erigon' folder in Grafana (http://localhost:3000)."

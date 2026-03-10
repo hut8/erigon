@@ -4260,6 +4260,151 @@
       "type": "timeseries"
     },
     {
+      "datasource": { "type": "prometheus", "uid": "grafanacloud-prom" },
+      "description": "Estimated time remaining until block_consumer_delay reaches zero, based on linear extrapolation over the selected lookback window.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [
+            { "options": { "match": "null", "result": { "text": "Synced / No Data" } }, "type": "special" },
+            { "options": { "from": -1e+15, "to": 0, "result": { "text": "Synced", "color": "green" } }, "type": "range" }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 3600 },
+              { "color": "orange", "value": 21600 },
+              { "color": "red", "value": 86400 }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 23 },
+      "id": 247,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.5.0",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "grafanacloud-prom" },
+          "editorMode": "code",
+          "expr": "clamp_min(\n  block_consumer_delay{type=\"post_execution\", quantile=\"0.5\", instance=~\"$instance\"}\n  / clamp_min(-deriv(block_consumer_delay{type=\"post_execution\", quantile=\"0.5\", instance=~\"$instance\"}[$lookback]), 0.0001),\n  0\n)",
+          "legendFormat": "ETA: {{instance}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Sync ETA (time remaining)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "grafanacloud-prom" },
+      "description": "Current block_consumer_delay (post_execution, p50). How far behind the chain tip in seconds.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [
+            { "options": { "match": "null", "result": { "text": "Synced / No Data" } }, "type": "special" }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 60 },
+              { "color": "orange", "value": 600 },
+              { "color": "red", "value": 3600 }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 23 },
+      "id": 248,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.5.0",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "grafanacloud-prom" },
+          "editorMode": "code",
+          "expr": "block_consumer_delay{type=\"post_execution\", quantile=\"0.5\", instance=~\"$instance\"}",
+          "legendFormat": "delay: {{instance}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Current Delay (behind tip)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "grafanacloud-prom" },
+      "description": "Rate at which delay decreases, in seconds-of-delay reduced per wall-clock second. >1 means catching up; <1 means falling behind.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "mappings": [
+            { "options": { "match": "null", "result": { "text": "N/A" } }, "type": "special" }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "yellow", "value": 0 },
+              { "color": "green", "value": 1 }
+            ]
+          },
+          "unit": "short",
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 23 },
+      "id": 249,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "11.5.0",
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "grafanacloud-prom" },
+          "editorMode": "code",
+          "expr": "-deriv(block_consumer_delay{type=\"post_execution\", quantile=\"0.5\", instance=~\"$instance\"}[$lookback])",
+          "legendFormat": "catchup rate: {{instance}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Catchup Rate (delay-sec / wall-sec)",
+      "type": "stat"
+    },
+    {
       "datasource": {
         "type": "prometheus",
         "uid": "grafanacloud-prom"
@@ -8946,6 +9091,24 @@
         "query": "1m,10m,30m,1h,3h,6h,12h,1d,7d,14d,30d",
         "refresh": 2,
         "type": "interval"
+      },
+      {
+        "current": { "selected": true, "text": "30m", "value": "30m" },
+        "hide": 0,
+        "includeAll": false,
+        "label": "ETA Lookback",
+        "multi": false,
+        "name": "lookback",
+        "options": [
+          { "selected": false, "text": "10m", "value": "10m" },
+          { "selected": true, "text": "30m", "value": "30m" },
+          { "selected": false, "text": "1h", "value": "1h" },
+          { "selected": false, "text": "3h", "value": "3h" },
+          { "selected": false, "text": "6h", "value": "6h" }
+        ],
+        "query": "10m, 30m, 1h, 3h, 6h",
+        "skipUrlSync": false,
+        "type": "custom"
       }
     ]
   },
