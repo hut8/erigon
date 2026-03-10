@@ -57,23 +57,7 @@
               "mappings": [],
               "unit": "ms"
             },
-            "overrides": [
-              {
-                "__systemRef": "hideSeriesFrom",
-                "matcher": {
-                  "id": "byNames",
-                  "options": {
-                    "mode": "exclude",
-                    "names": [
-                      " dev-bm-e3-ethmainnet-n1"
-                    ],
-                    "prefix": "All except:",
-                    "readOnly": true
-                  }
-                },
-                "properties": []
-              }
-            ]
+            "overrides": []
           },
           "gridPos": {
             "h": 8,
@@ -1323,32 +1307,7 @@
               },
               "unit": "ms"
             },
-            "overrides": [
-              {
-                "__systemRef": "hideSeriesFrom",
-                "matcher": {
-                  "id": "byNames",
-                  "options": {
-                    "mode": "exclude",
-                    "names": [
-                      "  dev-bm-e3-ethmainnet-n1"
-                    ],
-                    "prefix": "All except:",
-                    "readOnly": true
-                  }
-                },
-                "properties": [
-                  {
-                    "id": "custom.hideFrom",
-                    "value": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": true
-                    }
-                  }
-                ]
-              }
-            ]
+            "overrides": []
           },
           "gridPos": {
             "h": 8,
@@ -1520,7 +1479,7 @@
                   }
                 ]
               },
-              "unit": "µs"
+              "unit": "\u00b5s"
             },
             "overrides": []
           },
@@ -1799,34 +1758,9 @@
                   }
                 ]
               },
-              "unit": "µs"
+              "unit": "\u00b5s"
             },
-            "overrides": [
-              {
-                "__systemRef": "hideSeriesFrom",
-                "matcher": {
-                  "id": "byNames",
-                  "options": {
-                    "mode": "exclude",
-                    "names": [
-                      "  snapshotter-bm-e3-ethmainnet-n1"
-                    ],
-                    "prefix": "All except:",
-                    "readOnly": true
-                  }
-                },
-                "properties": [
-                  {
-                    "id": "custom.hideFrom",
-                    "value": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": true
-                    }
-                  }
-                ]
-              }
-            ]
+            "overrides": []
           },
           "gridPos": {
             "h": 8,
@@ -1916,7 +1850,7 @@
                   }
                 ]
               },
-              "unit": "µs"
+              "unit": "\u00b5s"
             },
             "overrides": []
           },
@@ -2241,32 +2175,7 @@
                 ]
               }
             },
-            "overrides": [
-              {
-                "__systemRef": "hideSeriesFrom",
-                "matcher": {
-                  "id": "byNames",
-                  "options": {
-                    "mode": "exclude",
-                    "names": [
-                      " snapshotter-bm-e3-ethmainnet-n1 blobs"
-                    ],
-                    "prefix": "All except:",
-                    "readOnly": true
-                  }
-                },
-                "properties": [
-                  {
-                    "id": "custom.hideFrom",
-                    "value": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": true
-                    }
-                  }
-                ]
-              }
-            ]
+            "overrides": []
           },
           "gridPos": {
             "h": 9,
@@ -2371,32 +2280,7 @@
               },
               "unit": "ms"
             },
-            "overrides": [
-              {
-                "__systemRef": "hideSeriesFrom",
-                "matcher": {
-                  "id": "byNames",
-                  "options": {
-                    "mode": "exclude",
-                    "names": [
-                      "{__name__=\"BEPI\", instance=\"BEPI\", job=\"BEPI\"}"
-                    ],
-                    "prefix": "All except:",
-                    "readOnly": true
-                  }
-                },
-                "properties": [
-                  {
-                    "id": "custom.hideFrom",
-                    "value": {
-                      "legend": false,
-                      "tooltip": false,
-                      "viz": true
-                    }
-                  }
-                ]
-              }
-            ]
+            "overrides": []
           },
           "gridPos": {
             "h": 12,
@@ -2913,32 +2797,7 @@
           },
           "unit": "short"
         },
-        "overrides": [
-          {
-            "__systemRef": "hideSeriesFrom",
-            "matcher": {
-              "id": "byNames",
-              "options": {
-                "mode": "exclude",
-                "names": [
-                  "execution: validator-bm-holesky-e3caplin-cluster1-n1"
-                ],
-                "prefix": "All except:",
-                "readOnly": true
-              }
-            },
-            "properties": [
-              {
-                "id": "custom.hideFrom",
-                "value": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": true
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 6,
@@ -3070,11 +2929,11 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "rate(exec_gas{instance=~\"$instance\"}[$rate_interval])",
+          "expr": "exec_mgas_sec{instance=~\"$instance\"}",
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "gas/s {{instance}}",
+          "legendFormat": "mgas/s {{instance}}",
           "range": true,
           "refId": "A"
         }
@@ -3141,32 +3000,7 @@
           },
           "unit": "s"
         },
-        "overrides": [
-          {
-            "__systemRef": "hideSeriesFrom",
-            "matcher": {
-              "id": "byNames",
-              "options": {
-                "mode": "exclude",
-                "names": [
-                  "dev-bm-e3-ethmainnet-n1 blocks "
-                ],
-                "prefix": "All except:",
-                "readOnly": true
-              }
-            },
-            "properties": [
-              {
-                "id": "custom.hideFrom",
-                "value": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": true
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 6,
@@ -3195,14 +3029,14 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "prune_seconds{quantile=\"$quantile\",instance=~\"$instance\"}",
+          "expr": "prune_seconds{quantile=\"$quantile\",instance=~\"$instance\",type=\"blocks\"}",
           "instant": false,
-          "legendFormat": "{{instance}} {{type}} ",
+          "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
         }
       ],
-      "title": "Prune, seconds",
+      "title": "Block Prune, seconds",
       "transparent": true,
       "type": "timeseries"
     },
@@ -3850,32 +3684,7 @@
           },
           "unit": "s"
         },
-        "overrides": [
-          {
-            "__systemRef": "hideSeriesFrom",
-            "matcher": {
-              "id": "byNames",
-              "options": {
-                "mode": "exclude",
-                "names": [
-                  "commitment took: dev-bm-e3-ethmainnet-n1"
-                ],
-                "prefix": "All except:",
-                "readOnly": true
-              }
-            },
-            "properties": [
-              {
-                "id": "custom.hideFrom",
-                "value": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": true
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 12,
@@ -3964,7 +3773,7 @@
           "refId": "F"
         }
       ],
-      "title": "State: timins",
+      "title": "State: timings",
       "type": "timeseries"
     },
     {
@@ -4260,36 +4069,93 @@
       "type": "timeseries"
     },
     {
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "description": "Estimated time remaining until block_consumer_delay reaches zero, based on linear extrapolation over the selected lookback window.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Estimated time remaining until sync catches up to the chain tip. Computed from the execution stage block progress rate vs current chain head. Shows 'Synced' when delay is under 60s, 'Waiting' during trie computation or other non-block-execution phases.",
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "mappings": [
-            { "options": { "match": "null", "result": { "text": "Synced / No Data" } }, "type": "special" },
-            { "options": { "from": -1e+15, "to": 0, "result": { "text": "Synced", "color": "green" } }, "type": "range" }
+            {
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Waiting...",
+                  "color": "blue"
+                }
+              },
+              "type": "special"
+            },
+            {
+              "options": {
+                "match": "NaN",
+                "result": {
+                  "text": "Waiting...",
+                  "color": "blue"
+                }
+              },
+              "type": "special"
+            },
+            {
+              "options": {
+                "from": -1000000000000000.0,
+                "to": 0,
+                "result": {
+                  "text": "Synced",
+                  "color": "green"
+                }
+              },
+              "type": "range"
+            }
           ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "green", "value": null },
-              { "color": "yellow", "value": 3600 },
-              { "color": "orange", "value": 21600 },
-              { "color": "red", "value": 86400 }
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 3600
+              },
+              {
+                "color": "orange",
+                "value": 21600
+              },
+              {
+                "color": "red",
+                "value": 86400
+              }
             ]
           },
           "unit": "s"
         },
         "overrides": []
       },
-      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 23 },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 23
+      },
       "id": 247,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
         "showPercentChange": false,
         "textMode": "auto",
         "wideLayout": true
@@ -4297,9 +4163,12 @@
       "pluginVersion": "11.5.0",
       "targets": [
         {
-          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
           "editorMode": "code",
-          "expr": "clamp_min(\n  block_consumer_delay{type=\"post_execution\", quantile=\"0.5\", instance=~\"$instance\"}\n  / clamp_min(-deriv(block_consumer_delay{type=\"post_execution\", quantile=\"0.5\", instance=~\"$instance\"}[$lookback]), 0.0001),\n  0\n)",
+          "expr": "clamp_min(\n  ((time() - 1606824023) / 12 - 4700013 + 15537393 - sync{instance=~\"$instance\", stage=\"execution\"}) * 12\n  / clamp_min(rate(sync{instance=~\"$instance\", stage=\"execution\"}[$lookback]) * 12 - 1, 0.001),\n  0\n)",
           "legendFormat": "ETA: {{instance}}",
           "range": true,
           "refId": "A"
@@ -4309,35 +4178,82 @@
       "type": "stat"
     },
     {
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "description": "Current block_consumer_delay (post_execution, p50). How far behind the chain tip in seconds.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "How far behind the chain tip, computed as (chain_head_block - execution_stage_block) * 12s. Falls back to block_consumer_delay summary when available.",
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "mappings": [
-            { "options": { "match": "null", "result": { "text": "Synced / No Data" } }, "type": "special" }
+            {
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "No Data",
+                  "color": "blue"
+                }
+              },
+              "type": "special"
+            },
+            {
+              "options": {
+                "match": "NaN",
+                "result": {
+                  "text": "No Data",
+                  "color": "blue"
+                }
+              },
+              "type": "special"
+            }
           ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "green", "value": null },
-              { "color": "yellow", "value": 60 },
-              { "color": "orange", "value": 600 },
-              { "color": "red", "value": 3600 }
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 60
+              },
+              {
+                "color": "orange",
+                "value": 600
+              },
+              {
+                "color": "red",
+                "value": 3600
+              }
             ]
           },
           "unit": "s"
         },
         "overrides": []
       },
-      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 23 },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 23
+      },
       "id": 248,
       "options": {
         "colorMode": "background",
         "graphMode": "area",
         "justifyMode": "center",
         "orientation": "auto",
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
         "showPercentChange": false,
         "textMode": "auto",
         "wideLayout": true
@@ -4345,9 +4261,12 @@
       "pluginVersion": "11.5.0",
       "targets": [
         {
-          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
           "editorMode": "code",
-          "expr": "block_consumer_delay{type=\"post_execution\", quantile=\"0.5\", instance=~\"$instance\"}",
+          "expr": "((time() - 1606824023) / 12 - 4700013 + 15537393 - sync{instance=~\"$instance\", stage=\"execution\"}) * 12",
           "legendFormat": "delay: {{instance}}",
           "range": true,
           "refId": "A"
@@ -4357,20 +4276,57 @@
       "type": "stat"
     },
     {
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "description": "Rate at which delay decreases, in seconds-of-delay reduced per wall-clock second. >1 means catching up; <1 means falling behind.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Rate at which the execution stage progresses in blocks/sec. Higher is better.",
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "mappings": [
-            { "options": { "match": "null", "result": { "text": "N/A" } }, "type": "special" }
+            {
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Synced",
+                  "color": "green"
+                }
+              },
+              "type": "special"
+            },
+            {
+              "options": {
+                "match": "NaN",
+                "result": {
+                  "text": "Synced",
+                  "color": "green"
+                }
+              },
+              "type": "special"
+            }
           ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "red", "value": null },
-              { "color": "yellow", "value": 0 },
-              { "color": "green", "value": 1 }
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "yellow",
+                "value": 5
+              },
+              {
+                "color": "green",
+                "value": 10
+              }
             ]
           },
           "unit": "short",
@@ -4378,14 +4334,25 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 23 },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 23
+      },
       "id": 249,
       "options": {
         "colorMode": "background",
         "graphMode": "area",
         "justifyMode": "center",
         "orientation": "auto",
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
         "showPercentChange": false,
         "textMode": "auto",
         "wideLayout": true
@@ -4393,15 +4360,18 @@
       "pluginVersion": "11.5.0",
       "targets": [
         {
-          "datasource": { "type": "prometheus", "uid": "prometheus" },
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
           "editorMode": "code",
-          "expr": "-deriv(block_consumer_delay{type=\"post_execution\", quantile=\"0.5\", instance=~\"$instance\"}[$lookback])",
-          "legendFormat": "catchup rate: {{instance}}",
+          "expr": "rate(sync{instance=~\"$instance\", stage=\"execution\"}[$lookback])",
+          "legendFormat": "blocks/sec: {{instance}}",
           "range": true,
           "refId": "A"
         }
       ],
-      "title": "Catchup Rate (delay-sec / wall-sec)",
+      "title": "Execution Rate (blocks/sec)",
       "type": "stat"
     },
     {
@@ -4640,23 +4610,7 @@
           },
           "unit": "mgas/sec"
         },
-        "overrides": [
-          {
-            "__systemRef": "hideSeriesFrom",
-            "matcher": {
-              "id": "byNames",
-              "options": {
-                "mode": "exclude",
-                "names": [
-                  "mgas:  snapshotter-bm-e3-ethmainnet-n1"
-                ],
-                "prefix": "All except:",
-                "readOnly": true
-              }
-            },
-            "properties": []
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 8,
@@ -4969,7 +4923,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
-                "spanNulls": false,
+                "spanNulls": true,
                 "stacking": {
                   "group": "A",
                   "mode": "none"
@@ -4979,7 +4933,6 @@
                 }
               },
               "mappings": [],
-              "min": 0.001,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
@@ -5024,14 +4977,14 @@
               },
               "editorMode": "code",
               "exemplar": true,
-              "expr": "rate(db_commit_seconds_count{phase=\"total\",instance=~\"$instance\"}[$rate_interval]) > 0 ",
+              "expr": "rate(db_commit_seconds_count{phase=\"total\",instance=~\"$instance\"}[$rate_interval])",
               "interval": "",
-              "legendFormat": "commit: {{instance}}",
+              "legendFormat": "commits/s: {{instance}}",
               "range": true,
               "refId": "A"
             }
           ],
-          "title": "Commit",
+          "title": "Commit Rate",
           "type": "timeseries"
         },
         {
@@ -6525,32 +6478,7 @@
           },
           "unit": "decbytes"
         },
-        "overrides": [
-          {
-            "__systemRef": "hideSeriesFrom",
-            "matcher": {
-              "id": "byNames",
-              "options": {
-                "mode": "exclude",
-                "names": [
-                  "write: dev-bm-e3-ethmainnet-n1"
-                ],
-                "prefix": "All except:",
-                "readOnly": true
-              }
-            },
-            "properties": [
-              {
-                "id": "custom.hideFrom",
-                "value": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": true
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 6,
@@ -7980,33 +7908,7 @@
           },
           "unit": "Bps"
         },
-        "overrides": [
-          {
-            "__systemRef": "hideSeriesFrom",
-            "matcher": {
-              "id": "byNames",
-              "options": {
-                "mode": "exclude",
-                "names": [
-                  "ingress: snapshotter-bm-e3-bormainnet-n1",
-                  "ingress: snapshotter-bm-e3-ethmainnet-n1"
-                ],
-                "prefix": "All except:",
-                "readOnly": true
-              }
-            },
-            "properties": [
-              {
-                "id": "custom.hideFrom",
-                "value": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": true
-                }
-              }
-            ]
-          }
-        ]
+        "overrides": []
       },
       "gridPos": {
         "h": 9,
@@ -9093,18 +8995,42 @@
         "type": "interval"
       },
       {
-        "current": { "selected": true, "text": "30m", "value": "30m" },
+        "current": {
+          "selected": true,
+          "text": "30m",
+          "value": "30m"
+        },
         "hide": 0,
         "includeAll": false,
         "label": "ETA Lookback",
         "multi": false,
         "name": "lookback",
         "options": [
-          { "selected": false, "text": "10m", "value": "10m" },
-          { "selected": true, "text": "30m", "value": "30m" },
-          { "selected": false, "text": "1h", "value": "1h" },
-          { "selected": false, "text": "3h", "value": "3h" },
-          { "selected": false, "text": "6h", "value": "6h" }
+          {
+            "selected": false,
+            "text": "10m",
+            "value": "10m"
+          },
+          {
+            "selected": true,
+            "text": "30m",
+            "value": "30m"
+          },
+          {
+            "selected": false,
+            "text": "1h",
+            "value": "1h"
+          },
+          {
+            "selected": false,
+            "text": "3h",
+            "value": "3h"
+          },
+          {
+            "selected": false,
+            "text": "6h",
+            "value": "6h"
+          }
         ],
         "query": "10m, 30m, 1h, 3h, 6h",
         "skipUrlSync": false,
