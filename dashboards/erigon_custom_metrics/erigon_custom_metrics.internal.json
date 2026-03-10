@@ -1025,7 +1025,40 @@
           "fieldConfig": {
             "defaults": {
               "color": {
-                "mode": "thresholds"
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": true,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 30,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "spanNulls": true,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
               },
               "mappings": [],
               "thresholds": {
@@ -1033,10 +1066,6 @@
                 "steps": [
                   {
                     "color": "green"
-                  },
-                  {
-                    "color": "red",
-                    "value": 80
                   }
                 ]
               },
@@ -1052,49 +1081,36 @@
           },
           "id": 235,
           "options": {
-            "colorMode": "value",
-            "graphMode": "area",
-            "justifyMode": "auto",
-            "orientation": "auto",
-            "percentChangeColorMode": "standard",
-            "reduceOptions": {
-              "calcs": [
-                "lastNotNull"
-              ],
-              "fields": "",
-              "values": false
+            "legend": {
+              "calcs": ["lastNotNull"],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
             },
-            "showPercentChange": false,
-            "textMode": "auto",
-            "wideLayout": true
+            "tooltip": {
+              "mode": "multi",
+              "sort": "desc"
+            }
           },
-          "pluginVersion": "11.4.0-77868",
+          "pluginVersion": "11.5.0",
           "targets": [
             {
-              "disableTextWrap": false,
-              "editorMode": "code",
-              "expr": "rate(total_out_bytes{instance=~\"$instance\"}[$rate_interval])",
-              "fullMetaSearch": false,
-              "includeNullMetadata": true,
-              "legendFormat": "outgoing: {{instance}}",
-              "range": true,
-              "refId": "A",
-              "useBackend": false
-            },
-            {
-              "disableTextWrap": false,
               "editorMode": "code",
               "expr": "rate(total_in_bytes{instance=~\"$instance\"}[$rate_interval])",
-              "fullMetaSearch": false,
-              "includeNullMetadata": true,
               "legendFormat": "incoming: {{instance}}",
               "range": true,
-              "refId": "B",
-              "useBackend": false
+              "refId": "A"
+            },
+            {
+              "editorMode": "code",
+              "expr": "-rate(total_out_bytes{instance=~\"$instance\"}[$rate_interval])",
+              "legendFormat": "outgoing: {{instance}}",
+              "range": true,
+              "refId": "B"
             }
           ],
           "title": "Caplin: Bandwidth",
-          "type": "stat"
+          "type": "timeseries"
         },
         {
           "datasource": {
